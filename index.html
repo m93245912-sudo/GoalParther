@@ -1,0 +1,205 @@
+[05.08.2026 22:45] Muhammad Rasul: <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoalPartner</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; display: flex; justify-content: center; padding: 20px; min-height: 100vh; }
+        .box { width: 100%; max-width: 420px; background: #1e293b; padding: 20px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        h2 { text-align: center; color: #38bdf8; margin-bottom: 5px; }
+        p.sub { text-align: center; font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+        .form { margin-bottom: 15px; }
+        input[type="text"] { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 15px; margin-bottom: 8px; }
+        input[type="text"]:focus { outline: none; border-color: #38bdf8; }
+        .add-btn { width: 100%; background: #3b82f6; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; }
+        .add-btn:hover { background: #2563eb; }
+        ul { list-style: none; padding: 0; margin-bottom: 20px; }
+        li { background: #334155; padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        li.done span { text-decoration: line-through; opacity: 0.4; }
+        .btns { display: flex; gap: 8px; }
+        .btn-action { background: none; border: none; cursor: pointer; font-size: 18px; padding: 2px 6px; }
+        .ai-pro-btn { width: 100%; background: linear-gradient(135deg, #8b5cf6, #ec4899); color: white; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; text-align: center; }
+        .ai-pro-btn:hover { opacity: 0.9; }
+        .pay-link-btn { display: block; width: 100%; background: #10b981; color: white; text-decoration: none; padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 12px; font-size: 14px; }
+        .pay-link-btn:hover { background: #059669; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 15px; z-index: 10; }
+        .modal-content { background: #1e293b; padding: 20px; border-radius: 16px; max-width: 380px; width: 100%; border: 1px solid #475569; display: flex; flex-direction: column; max-height: 90vh; overflow-y: auto; }
+        .modal-content h3 { color: #f43f5e; text-align: center; margin-bottom: 12px; }
+        .pay-card { background: #0f172a; padding: 12px; border-radius: 10px; font-size: 13px; color: #cbd5e1; margin-bottom: 12px; border: 1px solid #334155; line-height: 1.4; }
+        .code-input-box { display: flex; gap: 8px; margin-top: 5px; }
+        .ai-chat-box { height: 260px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; overflow-y: auto; margin-bottom: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
+        .ai-msg { background: #334155; padding: 10px; border-radius: 10px; max-width: 85%; align-self: flex-start; line-height: 1.4; color: #f8fafc; }
+        .user-msg { background: #3b82f6; padding: 10px; border-radius: 10px; max-width: 85%; align-self: flex-end; line-height: 1.4; color: white; }
+        .ai-input-box { display: flex; gap: 6px; }
+        .close-btn { width: 100%; background: #64748b; color: white; border: none; padding: 11px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .status-text { font-size: 12px; text-align: center; color: #f43f5e; margin-top: 8px; }
+[05.08.2026 22:45] Muhammad Rasul: </style>
+</head>
+<body>
+    <div class="box">
+        <h2>GoalPartner 🚀</h2>
+        <p class="sub">Трекер целей с ИИ-тренером</p>
+        <div class="form">
+            <input type="text" id="myInput" placeholder="Напиши свою цель...">
+            <button class="add-btn" onclick="addNewGoal()">Добавить цель</button>
+        </div>
+        <ul id="myList"></ul>
+        <button class="ai-pro-btn" onclick="openAIPanel()">🤖 Открыть ИИ-Тренера (299 руб.)</button>
+    </div>
+
+    <div class="modal" id="aiModal">
+        <div class="modal-content">
+            <div id="paymentScreen">
+                <h3>💎 Активация PRO ИИ</h3>
+                <div class="pay-card">
+                    1. Нажмите кнопку ниже и переведите <strong>299 руб</strong>.<br>
+                    2. Напишите мне с чеком, и я вышлю вам секретный код доступа.
+                </div>
+                
+                <a href="https://t.me/your_telegram" target="_blank" class="pay-link-btn">💳 Оплатить 299 руб. / Написать мне</a>
+
+                <p style="font-size: 13px; margin-bottom: 5px; color: #94a3b8;">Уже оплатили? Введите код доступа:</p>
+                <div class="code-input-box">
+                    <input type="text" id="accessCodeInput" placeholder="Введите код..." style="margin-bottom:0;">
+                    <button class="add-btn" style="width: auto; padding: 0 15px;" onclick="checkAccessCode()">Ок</button>
+                </div>
+                <div class="status-text" id="errorStatus"></div>
+                <button class="close-btn" onclick="closeAIPanel()">Закрыть</button>
+            </div>
+
+            <div id="chatScreen" style="display: none; flex-direction: column; height: 100%;">
+                <h3>🤖 PRO ИИ-Тренер</h3>
+                <div class="ai-chat-box" id="chatContainer">
+                    <div class="ai-msg">Привет! Я твой тренер. Шаг за шагом идём к успеху. Что сделаем прямо сейчас?</div>
+                </div>
+                <div class="ai-input-box">
+                    <input type="text" id="aiInput" placeholder="Сообщение..." style="margin-bottom:0;">
+                    <button class="add-btn" style="width: auto; padding: 0 14px;" onclick="sendToSmartAI()">→</button>
+                </div>
+                <button class="close-btn" onclick="closeAIPanel()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var allGoals = [];
+
+        function showGoals() {
+            var listElement = document.getElementById('myList');
+            if (!listElement) return;
+            listElement.innerHTML = '';
+            
+            var i = 0;
+            while (i < allGoals.length) {
+                var item = allGoals[i];
+                var li = document.createElement('li');
+                if (item.completed) li.className = 'done';
+                
+                var span = document.createElement('span');
+                span.innerText = item.text;
+                li.appendChild(span);
+                
+                var btnsDiv = document.createElement('div');
+                btnsDiv.className = 'btns';
+                
+                var checkBtn = document.createElement('button');
+                checkBtn.className = 'btn-action';
+                checkBtn.innerText = '✅';
+                checkBtn.setAttribute('data-idx', i);
+                checkBtn.onclick = function() {
+                    var idx = Number(this.getAttribute('data-idx'));
+                    allGoals[idx].completed = !allGoals[idx].completed;
+                    showGoals();
+                };
+                btnsDiv.appendChild(checkBtn);
+                
+                var deleteBtn = document.createElement('button');
+                deleteBtn.className = 'btn-action';
+                deleteBtn.innerText = '❌';
+                deleteBtn.setAttribute('data-idx', i);
+                    var idx = Number(this.getAttribute('data-idx'));
+                    allGoals.splice(idx, 1);
+                    showGoals();
+               
+                btnsDiv.appendChild(deleteBtn);
+                
+                li.appendChild(btnsDiv);
+                listElement.appendChild(li);
+                i++;
+            }
+        }
+
+        function addNewGoal() {
+            var inputElement = document.getElementById('myInput');
+            if (!inputElement) return;
+            var textValue = inputElement.value.trim();
+            if (textValue === '') return;
+            allGoals.push({ text: textValue, completed: false });
+            inputElement.value = '';
+            showGoals();
+        }
+
+        function openAIPanel() {
+            var modal = document.getElementById('aiModal');
+            if (modal) modal.style.display = 'flex';
+            
+            var isPro = localStorage.getItem('goal_pro') === 'yes';
+            var payScreen = document.getElementById('paymentScreen');
+            var chatScreen = document.getElementById('chatScreen');
+            
+            if (isPro) {
+                if (payScreen) payScreen.style.display = 'none';
+                if (chatScreen) chatScreen.style.display = 'flex';
+            } else {
+                if (payScreen) payScreen.style.display = 'block';
+                if (chatScreen) chatScreen.style.display = 'none';
+            }
+        }
+
+        function closeAIPanel() {
+            var modal = document.getElementById('aiModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function checkAccessCode() {
+            var codeInput = document.getElementById('accessCodeInput');
+            var code = codeInput ? codeInput.value.trim() : '';
+            var errorDiv = document.getElementById('errorStatus');
+            
+            if (code === 'VIP299'  code === 'PRO'  code === '123') {
+                localStorage.setItem('goal_pro', 'yes');
+                var payScreen = document.getElementById('paymentScreen');
+                var chatScreen = document.getElementById('chatScreen');
+                if (payScreen) payScreen.style.display = 'none';
+                if (chatScreen) chatScreen.style.display = 'flex';
+            } else {
+                if (errorDiv) errorDiv.innerText = 'Неверный код!';
+            }
+        }
+
+        function sendToSmartAI() {
+            var input = document.getElementById('aiInput');
+            var text = input ? input.value.trim() : '';
+            if (text === '') return;
+            var chat = document.getElementById('chatContainer');
+            if (!chat) return;
+            var userMsg = document.createElement('div');
+            userMsg.className = 'user-msg';
+            userMsg.innerText = text;
+            chat.appendChild(userMsg);
+            if (input) input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+
+            setTimeout(function() {
+                var aiMsg = document.createElement('div');
+                aiMsg.className = 'ai-msg';
+                aiMsg.innerText = 'Отличная цель! Шаг за шагом идём к успеху.';
+                chat.appendChild(aiMsg);
+                chat.scrollTop = chat.scrollHeight;
+            }, 400);
+        }
+    </script>
+</body>
+</html>
